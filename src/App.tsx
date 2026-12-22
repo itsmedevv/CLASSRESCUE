@@ -76,13 +76,15 @@ function SessionCard({ session, isMobile }: { session: ScheduledSession; isMobil
       case 'rescheduled':
         return <span className="pill pill-green">Rescheduled</span>;
       case 'affected':
-        return <span className="pill pill-amber">Needs fix</span>;
+        return <span className="pill pill-amber">Pending fix</span>;
       case 'unfixable':
         return <span className="pill pill-red">Unfixable</span>;
       default:
-        return session.sessionType === 'lab' ? (
-          <span className="pill pill-accent">Lab</span>
-        ) : null;
+        return (
+          <span className="pill pill-green">
+            {session.sessionType === 'lab' ? 'Confirmed · Lab' : 'Confirmed'}
+          </span>
+        );
     }
   })();
 
@@ -94,6 +96,18 @@ function SessionCard({ session, isMobile }: { session: ScheduledSession; isMobil
           {session.subject}
         </span>
         {badge}
+      </div>
+
+      <div className="board-room-row">
+        {roomChanged ? (
+          <>
+            <span className="old-val board-room-old">{formatRoomLabel(session.original.room)}</span>
+            <span className="arrow-sep">→</span>
+            <span className={`${valueClass} board-room-big`}>{formatRoomLabel(session.room)}</span>
+          </>
+        ) : (
+          <span className="board-room-big">{formatRoomLabel(session.room)}</span>
+        )}
       </div>
 
       <div className="session-meta">
@@ -119,23 +133,10 @@ function SessionCard({ session, isMobile }: { session: ScheduledSession; isMobil
           )}
         </div>
 
-        <div className="meta-row">
-          <span className="meta-key">Room</span>
-          {roomChanged ? (
-            <>
-              <span className="old-val">{formatRoomLabel(session.original.room)}</span>
-              <span className="arrow-sep">→</span>
-              <span className={valueClass}>{formatRoomLabel(session.room)}</span>
-            </>
-          ) : (
-            <span>{formatRoomLabel(session.room)}</span>
-          )}
-        </div>
-
         {session.waiting && (
-          <div className="meta-row" style={{ marginTop: 2 }}>
-            <span className="pill pill-accent">
-              Wait: {formatRoomLabel(session.waiting.room)} ({session.waiting.slotId})
+          <div className="meta-row" style={{ marginTop: 4 }}>
+            <span className="pill pill-amber">
+              Waiting: {formatRoomLabel(session.waiting.room)} ({session.waiting.slotId})
             </span>
           </div>
         )}
@@ -151,22 +152,16 @@ function WaitingCard({ session, isMobile }: { session: ScheduledSession; isMobil
       <div className="session-top">
         <span className="session-subject">
           {isMobile ? `${session.classGroup} · ` : ''}
-          {session.subject} (Waiting)
+          {session.subject}
         </span>
-        <span className="pill pill-accent">No dead-end</span>
+        <span className="pill pill-amber">Waiting</span>
+      </div>
+      <div className="board-room-row">
+        <span className="old-val board-room-old">{formatRoomLabel(session.original.room)}</span>
+        <span className="arrow-sep">→</span>
+        <span className="warn-val board-room-big">{formatRoomLabel(session.waiting.room)}</span>
       </div>
       <div className="session-meta">
-        <div className="meta-row">
-          <span className="meta-key">Original</span>
-          <span className="old-val">
-            {formatRoomLabel(session.original.room)} · {session.original.teacher}
-          </span>
-        </div>
-        <div className="meta-row">
-          <span className="meta-key">Wait in</span>
-          <span className="new-val">{formatRoomLabel(session.waiting.room)}</span>
-          <span>({session.waiting.slotId})</span>
-        </div>
         <div className="meta-row">
           <span className="meta-key">Runs at</span>
           <span className="new-val">
@@ -315,7 +310,7 @@ export function App() {
           </div>
           <div>
             <h1>ClassRescue</h1>
-            <p>Clash-checked college timetable disruption helper</p>
+            <p>No student left wondering where to go</p>
           </div>
         </div>
 
@@ -331,8 +326,8 @@ export function App() {
         </div>
       </header>
 
-      {/* Disruption input card */}
-      <section className="card" aria-label="Report a disruption">
+      {/* Disruption command bar */}
+      <section className="card command-bar" aria-label="Report a disruption">
         <div className="card-header" style={{ marginBottom: 10 }}>
           <div>
             <h2 className="card-title">Report a disruption</h2>
@@ -621,22 +616,14 @@ export function App() {
                               </ul>
                             </div>
 
-                            <div
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                gap: 8,
-                                flexWrap: 'wrap',
-                              }}
-                            >
+                            <div className="suggestion-footer">
                               <span className="pill pill-green">
                                 <ShieldCheck size={13} />
                                 Clash-checked
                               </span>
                               <button
                                 type="button"
-                                className="btn btn-primary btn-sm"
+                                className="btn btn-primary btn-approve"
                                 onClick={() => handleApprove(opt)}
                               >
                                 Approve fix
@@ -654,8 +641,8 @@ export function App() {
         </section>
       )}
 
-      {/* Today's Timetable */}
-      <section className="card" aria-label="Today's timetable">
+      {/* Today's Timetable (dark board) */}
+      <section className="card timetable-board" aria-label="Today's timetable">
         <div className="card-header">
           <div>
             <h2 className="card-title">Today’s timetable (24-hour)</h2>
@@ -740,7 +727,12 @@ export function App() {
               {copied ? 'Copied!' : 'Copy notice'}
             </button>
           </div>
-          <pre className="notice-box">{noticeText}</pre>
+          <div className="chat-bubble-wrap">
+            <div className="chat-bubble">
+              <div className="chat-bubble-meta">ClassRescue · Student Broadcast</div>
+              <pre className="notice-box">{noticeText}</pre>
+            </div>
+          </div>
         </section>
       )}
 
