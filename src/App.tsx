@@ -214,6 +214,10 @@ export function App() {
     () => analysis.sessions.some((s) => s.status !== 'ok'),
     [analysis.sessions],
   );
+  const hasPendingFixes = useMemo(
+    () => analysis.sessions.some((s) => s.status === 'affected'),
+    [analysis.sessions],
+  );
 
   async function submitDisruption(textOverride?: string) {
     const query = (textOverride ?? input).trim();
@@ -598,8 +602,13 @@ export function App() {
               <h2 className="card-title">
                 <MessageSquareText size={19} color="#3730a3" />
                 Student notice
+                {hasPendingFixes && <span className="pill pill-amber">Not final</span>}
               </h2>
-              <p className="card-subtitle">Short message ready to paste into WhatsApp or email.</p>
+              <p className="card-subtitle">
+                {hasPendingFixes
+                  ? 'Draft notice — not final while fixes are awaiting approval.'
+                  : 'Short message ready to paste into WhatsApp or email.'}
+              </p>
             </div>
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopyNotice}>
               {copied ? <Check size={15} color="#15803d" /> : <Copy size={15} />}

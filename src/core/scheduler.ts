@@ -636,6 +636,10 @@ export function buildStudentNotice(session: ScheduledSession): string {
     return `NOTICE (${session.classGroup}): ${session.subject} (${formatSlotLabel(session.slotId)}) cannot run today — no free teacher or room is available. Please check with the department coordinator.`;
   }
 
+  if (session.status === 'affected') {
+    return `Fix pending for ${session.classGroup} ${session.subject} ${session.startHour}:00-${session.endHour}:00. Please wait for an update.`;
+  }
+
   if (session.waiting) {
     return `NOTICE (${session.classGroup}): ${session.subject} cannot run at ${formatSlotLabel(session.waiting.slotId)}. Please wait in ${formatRoomLabel(session.waiting.room)} from ${formatSlotLabel(session.waiting.slotId)}. Your class will run from ${formatSlotLabel(session.slotId)} in ${formatRoomLabel(session.room)} with ${session.teacher}.`;
   }

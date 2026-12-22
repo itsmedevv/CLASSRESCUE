@@ -88,6 +88,9 @@ describe('Demo A: Patil after 11 -> Lab 2 down today', () => {
     let analysis = analyzeSchedule(state);
     expect(analysis.resolutions).toHaveLength(1);
     expect(analysis.resolutions[0].session.id).toBe('c3'); // SY-B DSA 11-12
+    const pendingNotice = buildStudentNotice(analysis.resolutions[0].session);
+    expect(pendingNotice).toBe('Fix pending for SY-B DSA 11:00-12:00. Please wait for an update.');
+    expect(pendingNotice).not.toContain('runs as scheduled');
     const deshmukhOpt = analysis.resolutions[0].suggestions.find((s) => s.newTeacher === 'Deshmukh');
     expect(deshmukhOpt).toBeDefined();
     expect(deshmukhOpt?.clashCheck.ok).toBe(true);

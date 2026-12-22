@@ -48,7 +48,7 @@ export const BASE_FREE_ROOM_SLOTS: Record<string, string[]> = {
 
 export const SCHEDULE_ASSUMPTIONS: string[] = [
   'Teacher subject suitability: any free teacher can cover any subject for today’s emergency substitution.',
-  'Room 303 is designated as the supervised waiting room for delayed (“No dead-end”) classes.',
+  'Room 303 is designated as the waiting room for delayed (“No dead-end”) classes.',
   'A vacated room or teacher does NOT become free for other classes.',
   'Lab sessions must run in a lab room (Lab 1 or Lab 2).',
 ];
