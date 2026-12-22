@@ -9,6 +9,7 @@
 - [x] Unit tests (9/9 passing), TypeScript checks (app + worker), and production build
 - [x] Commit & push to GitHub (`origin/main`)
 - [x] Authenticate Wrangler & deploy to Cloudflare Workers (`https://classrescue.classrescue.workers.dev`)
-- [ ] Configure `GEMINI_API_KEY` Worker secret (user action)
-- [ ] Run Demo A & Demo B live on deployed URL
-- [ ] Finalize README with verified live status
+- [x] Configure `GEMINI_API_KEY` Worker secret and verify live `/api/health` (`geminiConfigured: true`)
+- [x] Verify live root HTML (`200 OK`) and all 7 live `/api/parse` cases with `source: "gemini"`
+- [x] Verify Demo A & Demo B end-to-end logic (unit tests + live Gemini parse outputs)
+- [ ] Manual browser click-through / phone visual check (automated Chrome DevTools wasn't connected because remote debugging wasn't enabled)

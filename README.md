@@ -30,6 +30,13 @@ npx wrangler secret put GEMINI_API_KEY
 npm run deploy
 ```
 
+## Status & Verification
+
+- **Live:** https://classrescue.classrescue.workers.dev (`GET /` 200 OK, `/api/health` reports `geminiConfigured: true`, model `gemini-3.5-flash-lite`).
+- **Gemini live `/api/parse` verified (7/7):** `"Patil sir is on leave after 11"` and `"Patil sir won't be there post 11"` return identical JSON (`Patil`, `11–13`); `"Lab 2 PCs are down today"` (`Lab 2`, `10–13`); `"Deshmukh is on leave"` and `"Joshi sir is on leave"` (`10–13`); `"Sharma sir is on leave"` and `"someone is busy"` return clarifying questions (`source: "gemini"`).
+- **Scheduling verified (9/9 Vitest):** Demo A (`SY-A` waits in Room 303 `11–12`, `DBMS Lab` in Lab 1 `12–13` with Kulkarni), Demo B (`SY-B DSA` unfixable; `Maths` covered by Kulkarni), lab room type, double-booking rejection, and no reuse of vacated rooms/teachers.
+- **Not yet automated:** Visual click-through in Chrome/phone viewport (Chrome remote debugging was not enabled for the browser subagent).
+
 ## Security
 
 - `GEMINI_API_KEY` is a Cloudflare Worker secret only — never in client code, logs, or git.
