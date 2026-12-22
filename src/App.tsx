@@ -428,6 +428,131 @@ export function App() {
         )}
       </section>
 
+      {/* Where should I go? departure board (11–13) */}
+      <section className="departure-board" aria-label="Where should I go departure board">
+        <div className="departure-head">
+          <div>
+            <h2 className="departure-title">Where should I go?</h2>
+            <p className="departure-subtitle">Live journey from 11:00 to 13:00</p>
+          </div>
+          <div className="departure-legend">
+            <span className="legend-dot dot-green">Confirmed</span>
+            <span className="legend-dot dot-amber">Waiting / Pending</span>
+            <span className="legend-dot dot-red">No solution</span>
+          </div>
+        </div>
+
+        <div className="departure-grid">
+          {CLASS_GROUPS.map((group) => {
+            const wait11 = analysis.sessions.find(
+              (s) => s.classGroup === group && s.waiting?.slotId === '11-12',
+            );
+            const active11 = analysis.sessions.find(
+              (s) => s.classGroup === group && s.slotId === '11-12',
+            );
+            const active12 = analysis.sessions.find(
+              (s) => s.classGroup === group && s.slotId === '12-13',
+            );
+
+            const renderStep = (
+              slotId: string,
+              session: ScheduledSession | undefined,
+              isWaiting: boolean,
+              isFirst: boolean,
+            ) => {
+              if (!session) {
+                return (
+                  <div className="dep-step dep-free">
+                    <div className="dep-step-top">
+                      <span className="dep-badge">FREE</span>
+                      <span className="dep-time">{formatSlotLabel(slotId)}</span>
+                    </div>
+                    <div className="dep-room dep-room-muted">—</div>
+                    <div className="dep-detail">No class scheduled</div>
+                  </div>
+                );
+              }
+
+              if (isWaiting && session.waiting) {
+                return (
+                  <div className="dep-step dep-amber">
+                    <div className="dep-step-top">
+                      <span className="dep-badge">WAIT</span>
+                      <span className="dep-time">{formatSlotLabel(session.waiting.slotId)}</span>
+                    </div>
+                    <div className="dep-room">{formatRoomLabel(session.waiting.room)}</div>
+                    <div className="dep-detail">
+                      <strong>{session.subject}</strong> · {session.teacher}
+                    </div>
+                  </div>
+                );
+              }
+
+              if (session.status === 'unfixable') {
+                return (
+                  <div className="dep-step dep-red">
+                    <div className="dep-step-top">
+                      <span className="dep-badge">NO SOLUTION</span>
+                      <span className="dep-time">{formatSlotLabel(session.slotId)}</span>
+                    </div>
+                    <div className="dep-room">—</div>
+                    <div className="dep-detail">
+                      <strong>{session.subject}</strong> · No teacher/room
+                    </div>
+                  </div>
+                );
+              }
+
+              if (session.status === 'affected') {
+                return (
+                  <div className="dep-step dep-amber">
+                    <div className="dep-step-top">
+                      <span className="dep-badge">PLEASE WAIT</span>
+                      <span className="dep-time">{formatSlotLabel(session.slotId)}</span>
+                    </div>
+                    <div className="dep-room">Fix pending</div>
+                    <div className="dep-detail">
+                      <strong>{session.subject}</strong> · Update shortly
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div className="dep-step dep-green">
+                  <div className="dep-step-top">
+                    <span className="dep-badge">{isFirst ? 'GO NOW' : 'THEN GO'}</span>
+                    <span className="dep-time">{formatSlotLabel(session.slotId)}</span>
+                  </div>
+                  <div className="dep-room">{formatRoomLabel(session.room)}</div>
+                  <div className="dep-detail">
+                    <strong>{session.subject}</strong> · {session.teacher}
+                  </div>
+                </div>
+              );
+            };
+
+            const firstNode = wait11
+              ? renderStep('11-12', wait11, true, true)
+              : renderStep('11-12', active11, false, true);
+            const secondNode = renderStep('12-13', active12, false, false);
+
+            return (
+              <div key={group} className="dep-card">
+                <div className="dep-card-group">{group}</div>
+                <div className="dep-journey">
+                  {firstNode}
+                  <div className="dep-arrow" aria-hidden="true">
+                    →
+                  </div>
+                  {secondNode}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Affected classes & suggestions */}
       {analysis.resolutions.length > 0 && (
         <section className="card" aria-label="Affected classes and suggestions">

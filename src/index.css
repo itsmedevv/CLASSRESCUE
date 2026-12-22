@@ -630,6 +630,214 @@ textarea {
   gap: 8px;
 }
 
+/* Departure board ("Where should I go?") */
+.departure-board {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid #1e293b;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+}
+
+.departure-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.departure-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.departure-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.departure-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dot-green::before {
+  background: #4ade80;
+}
+
+.dot-amber::before {
+  background: #fbbf24;
+}
+
+.dot-red::before {
+  background: #f87171;
+}
+
+.departure-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.dep-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dep-card-group {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e2e8f0;
+}
+
+.dep-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.dep-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #64748b;
+  user-select: none;
+}
+
+.dep-step {
+  border-radius: 10px;
+  padding: 14px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dep-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dep-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.dep-time {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dep-room {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.dep-room-muted {
+  color: #64748b;
+}
+
+.dep-detail {
+  font-size: 0.98rem;
+  color: #cbd5e1;
+}
+
+.dep-green {
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+.dep-green .dep-badge {
+  background: rgba(74, 222, 128, 0.16);
+  color: #4ade80;
+}
+
+.dep-green .dep-room {
+  color: #4ade80;
+}
+
+.dep-amber {
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.dep-amber .dep-badge {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
+.dep-amber .dep-room {
+  color: #fbbf24;
+}
+
+.dep-red {
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.dep-red .dep-badge {
+  background: rgba(248, 113, 113, 0.18);
+  color: #f87171;
+}
+
+.dep-red .dep-room {
+  color: #f87171;
+}
+
+.dep-free {
+  border-style: dashed;
+  border-color: #334155;
+}
+
+.dep-free .dep-badge {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
 /* Responsive */
 @media (max-width: 700px) {
   .app-shell {
@@ -639,6 +847,25 @@ textarea {
 
   .card {
     padding: 15px;
+  }
+
+  .departure-board {
+    padding: 15px;
+  }
+
+  .dep-journey {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .dep-arrow {
+    transform: rotate(90deg);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .dep-room {
+    font-size: 1.6rem;
   }
 
   .timetable-desktop {
