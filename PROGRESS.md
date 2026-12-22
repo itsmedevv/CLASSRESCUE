@@ -7,8 +7,8 @@
 - [x] Cloudflare Worker `/api/parse` and `/api/health` (`worker/index.ts`)
 - [x] Responsive light-theme UI (`src/App.tsx`, `src/index.css`)
 - [x] Unit tests (9/9 passing), TypeScript checks (app + worker), and production build
-- [ ] Commit & push to GitHub (`origin/main`)
-- [ ] Authenticate Wrangler & configure `GEMINI_API_KEY` secret (user action)
-- [ ] Deploy to Cloudflare Workers
+- [x] Commit & push to GitHub (`origin/main`)
+- [x] Authenticate Wrangler & deploy to Cloudflare Workers (`https://classrescue.classrescue.workers.dev`)
+- [ ] Configure `GEMINI_API_KEY` Worker secret (user action)
 - [ ] Run Demo A & Demo B live on deployed URL
-- [ ] Update README with live URL & honest status
+- [ ] Finalize README with verified live status

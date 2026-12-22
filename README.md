@@ -2,6 +2,8 @@
 
 AI-assisted college timetable disruption helper built with **Vite + React + TypeScript**, **Vitest**, and **Cloudflare Workers** (static assets + `/api/parse`).
 
+**Live URL:** https://classrescue.classrescue.workers.dev
+
 ## How it works
 
 1. Enter a disruption in plain English (e.g., `"Patil sir is on leave after 11"` or `"Lab 2 PCs are down today"`).
